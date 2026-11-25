@@ -1,0 +1,41 @@
+== EVIDENCIA alumno=E037 hora=2026-11-25T17:45:22Z origen=t6/salud
+== EVIDENCIA contenedor=d3b4b13ed08d dbid=1509902213 arranque=2026-11-25T17:40:59 scn=8292474
+== 1 · Carga frente a capacidad: AAS por minuto (V$CON_SYSMETRIC_HISTORY) y CPU_COUNT ==
+
+MINUT        AAS
+----- ----------
+17:43          0
+17:44          0
+17:45        .24
+
+SEMAFORO
+----------------------------------------------------------------------------------------------------
+VERDE    AAS máximo .2 con CPU_COUNT 2: hay holgura
+== 2 · En qué se va el tiempo (ASH, muestras de 1 s de sesiones activas de esta PDB) ==
+
+WAIT_CLASS     EVENTO                                     MUESTRAS    PCT
+-------------- ---------------------------------------- ---------- ------
+CPU            ON CPU                                            9   50.0
+User I/O       direct path write                                 5   27.8
+User I/O       db file scattered read                            1    5.6
+Commit         log file sync                                     1    5.6
+System I/O     control file parallel write                       1    5.6
+User I/O       db file sequential read                           1    5.6
+== 3 · Quién lo consume: SQL_ID y módulo con más muestras ==
+
+SQL_ID        MODULE           ACTION           MUESTRAS    PCT TEXTO
+------------- ---------------- -------------- ---------- ------ --------------------------------------------
+5x1tm1c4p6xcu sqlplus@d3b4b13e                         2   12.5
+              d08d (TNS V1-V3)
+
+2dt1vq42sjjv9 sqlplus@d3b4b13e                         2   12.5
+              d08d (TNS V1-V3)
+
+4rw68srwrty6z dbms_stats: gath "T6"."PK_T6_PE          1    6.3
+              er index stats   DIDO"
+
+f6cz4n8y72xdc MMON_SLAVE       Check SMB Size          1    6.3
+5227ykzxr46kh sqlplus@d3b4b13e                         1    6.3
+              d08d (TNS V1-V3)
+
+-- Siguiente paso: con el SQL_ID de arriba, «t6 plan SQL_ID» (playbook PB-2). Con esperas de una sola clase, PB-1 rama 2.
