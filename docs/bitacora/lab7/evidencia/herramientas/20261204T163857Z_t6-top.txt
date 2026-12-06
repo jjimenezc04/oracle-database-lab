@@ -1,0 +1,12 @@
+== EVIDENCIA alumno=E037 hora=2026-12-04T16:38:57Z origen=t6/top
+== EVIDENCIA contenedor=d3b4b13ed08d dbid=1509902213 arranque=2026-12-04T16:15:01 scn=9345702
+== Top 5 sentencias por elapsed (filtro: -) ==
+
+SQL_ID         PLAN_HASH       EJEC SEG_TOTAL    MS_EJEC  GETS_EJEC FILAS_EJEC TEXTO
+------------- ---------- ---------- --------- ---------- ---------- ---------- ------------------------------------------
+3un99a0zwp4vd 3868747649        712       0.6        0.8         36          7 select owner#,name,namespace,remoteowner,l
+acmvv4fhdc9zh  813480514       2882       0.4        0.2          4          1 select obj#,type#,ctime,mtime,stime, statu
+0sbbcuruzd66f 2239883476      10711       0.3        0.0          3          1 select /*+ rule */ bucket_cnt, row_cnt, ca
+1wrxv51auu7d7          0          1       0.3      259.8      13679          1 INSERT INTO AUDSYS.AUD$UNIFIED (AUDIT_TYPE
+8swypbbr0m372  144345929        696       0.2        0.3         29          7 select order#,columns,types from access$ w
+-- Siguiente paso: «t6 plan SQL_ID» para ver el plan real de la que más pesa.

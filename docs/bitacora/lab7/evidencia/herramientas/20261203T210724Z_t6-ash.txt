@@ -1,0 +1,5 @@
+== EVIDENCIA alumno=E037 hora=2026-12-03T21:07:24Z origen=t6/ash
+== EVIDENCIA contenedor=d3b4b13ed08d dbid=1509902213 arranque=2026-12-03T20:07:44 scn=9331017
+== 1 · Minuto a minuto: sesiones activas medias (muestras / 60) ==
+== 2 · Por SQL_ID, módulo y evento ==
+== 3 · Sesiones bloqueadas por otra (si las hay) ==

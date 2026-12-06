@@ -1,0 +1,9 @@
+== EVIDENCIA alumno=E037 hora=2026-12-06T16:06:48Z origen=t6/INC-611_verificar
+== EVIDENCIA contenedor=d3b4b13ed08d dbid=1509902213 arranque=2026-12-06T15:58:08 scn=9446076
+== INC-611 · verificar · alumno E037 · semilla 37
+
+Session altered.
+
+OK    Incidente INC-611 roto para E037 (semilla 37) el 2026-12-06 15:59 · listado de Ciudad0261 / COM07
+OK    Clientes estimados en Ciudad0261 / COM07: 50 (reales 50)
+OK    Existe la extensión (CIUDAD, COMUNIDAD) con estadísticas
