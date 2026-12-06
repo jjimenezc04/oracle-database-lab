@@ -1,0 +1,19 @@
+== EVIDENCIA alumno=E037 hora=2026-12-04T16:35:09Z origen=t6/plan
+== EVIDENCIA contenedor=d3b4b13ed08d dbid=1509902213 arranque=2026-12-04T16:15:01 scn=9345340
+== 1 · Hijos del cursor 6mqh8y1zvx1n6 ==
+
+      HIJO  PLAN_HASH       EJEC    MS_EJEC  GETS_EJEC BSEN BAWR
+---------- ---------- ---------- ---------- ---------- ---- ----
+BASELINE
+--------------------------------------------------------------------------------------------------------------------------------
+         0 2694009690          1      150.1       4063 N    N
+
+         1 2694009690          1       56.3        154 N    N
+
+== 2 · Plan real (ALLSTATS LAST) con predicados y variables de enlace observadas ==
+== 3 · Historia del plan en AWR (si la sentencia llegó a una instantánea) ==
+
+   SNAP_ID  PLAN_HASH       EJEC    MS_EJEC  GETS_EJEC
+---------- ---------- ---------- ---------- ----------
+        20 2694009690          1       79.2       2240
+-- ¿Dos plan_hash distintos para el mismo SQL_ID? El plan ha cambiado: playbook PB-3.

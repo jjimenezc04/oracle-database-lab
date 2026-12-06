@@ -1,0 +1,28 @@
+== EVIDENCIA alumno=E037 hora=2026-12-03T20:32:15Z origen=t6/indices
+== EVIDENCIA contenedor=d3b4b13ed08d dbid=1509902213 arranque=2026-12-03T20:07:44 scn=9320797
+== 1 · Índices de T6.PEDIDO ==
+
+INDEX_NAME           COLUMNAS                       STATUS     VISIBLE   LEAF_BLOCKS DISTINCT_KEYS CLUSTERING_FACTOR CF PARECE
+-------------------- ------------------------------ ---------- --------- ----------- ------------- ----------------- ------------
+IX_T6_PED_CLIENTE    ID_CLIENTE                     VALID      VISIBLE          2216         99995            999041 A FILAS
+IX_T6_PED_CP         CODIGO_POSTAL                  VALID      VISIBLE          2370         11000            991398 A FILAS
+IX_T6_PED_ESTADO     ESTADO                         VALID      VISIBLE          2247             4             14919 INTERMEDIO
+IX_T6_PED_FECHA      FECHA_PEDIDO                   VALID      VISIBLE          2653       1000000              5220 A BLOQUES
+PK_T6_PEDIDO         ID_PEDIDO                      VALID      VISIBLE          2088       1000000              5220 A BLOQUES
+== 2 · Redundancia: índices cuyas columnas son el principio de otro índice ==
+== 3 · Uso registrado (DBA_INDEX_USAGE) ==
+
+INDEX_NAME              ACCESOS EJECUCIONES LAST_USED
+-------------------- ---------- ----------- -------------------
+PK_T6_PEDIDO                752         752 2026-11-25 18:11:02
+== 4 · Selectividad de cada columna (1/distintos) ==
+
+COLUMN_NAME      NUM_DISTINCT PCT_POR_VALOR HISTOGRAM
+---------------- ------------ ------------- ---------------
+ID_PEDIDO             1000000         .0001 NONE
+FECHA_PEDIDO           994048         .0001 NONE
+ID_CLIENTE             100816          .001 NONE
+IMPORTE                 49908          .002 NONE
+CODIGO_POSTAL           11000         .0091 NONE
+ESTADO                      4            25 FREQUENCY
+CANAL                       3       33.3333 NONE
