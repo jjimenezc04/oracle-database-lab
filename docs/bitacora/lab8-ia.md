@@ -53,6 +53,42 @@ docs/bitacora/lab8/evidencia/casos/20261215T174925Z_C14_validar.txt
 ## Entrada 2
 - **Herramienta:** ChatGPT
 - **Prompt (literal, copiado tal cual):**
+```Explícame cómo consultar las transacciones activas de Oracle que están consumiendo undo. Dame una consulta SQL que muestre el SID, el usuario, el módulo y los bloques de undo utilizados, y explica cómo interpretar el resultado.
+
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```SELECT
+    s.sid,
+    s.username,
+    s.module,
+    t.used_ublk AS bloques_undo,
+    ROUND(t.used_ublk * 8192 / 1048576, 2) AS undo_mb
+FROM v$session s
+JOIN v$transaction t
+    ON s.taddr = t.addr
+ORDER BY t.used_ublk DESC;
+
+```
+- **Dónde lo usé (parte, script o pregunta):** 
+Caso C06
+- **Propósito (para qué lo necesitaba):** 
+Identificar qué sesiones consumen más espacio de undo y detectar transacciones grandes que puedan provocar errores ORA-30036.
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** 
+- v$session obtiene información de las sesiones conectadas.
+- v$transaction muestra las transacciones activas.
+- El JOIN relaciona cada sesión con su transacción.
+- USED_UBLK indica los bloques de undo utilizados.
+- La conversión permite visualizar el consumo aproximado en MB, suponiendo bloques de 8 KB.
+- ORDER BY muestra primero las transacciones que más undo consumen.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** 
+docs/bitacora/lab8/evidencia/casos/20261215T182206Z_C06_diagnosticar.txt
+
+
+
+
+## Entrada 2
+- **Herramienta:** ChatGPT
+- **Prompt (literal, copiado tal cual):**
 ```text
 
 ```

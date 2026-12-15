@@ -92,19 +92,48 @@ Evidencias: docs/bitacora/lab8/evidencia/casos/20261215T174913Z_C14_diagnosticar
 
 ## Parte C · C05 · ORA-01555
 1. Tamaño del undo, AUTOEXTENSIBLE, UNDO_RETENTION y a qué segundo falló el informe. ¿Qué dicen MAXQUERYLEN y SSOLDERRCNT de V$UNDOSTAT?
+Antes de la corrección, el tablespace UNDO_L8 tenía 10 MB, no era autoextensible (AUTOEXTENSIBLE = NO) y UNDO_RETENTION era de 900 segundos. El informe falló a los 20,23 segundos, tras leer una fila, con ORA-01555.
+En V$UNDOSTAT, SSOLDERRCNT = 1 confirma un error ORA-01555 en ese intervalo. MAXQUERYLEN = 0 indica que no se registró una duración máxima de consulta en esa franja; no significa que el informe durase cero segundos. La retención ajustada llegó a 49 segundos.
+Evidencia: docs/bitacora/lab8/evidencia/casos/20261215T181644Z_C05_entender.txt
 2. ¿Quién sufre el error y quién lo provoca? ¿Por qué RETENTION GUARANTEE no es gratis?
+El error lo sufre el lector, es decir, el informe de cierre, porque necesita reconstruir la fotografía consistente de los datos y el UNDO necesario ya se ha reutilizado. Lo provoca la presión de escritura de la otra sesión, que actualiza y confirma repetidamente lotes sobre MOVIMIENTO, generando consumo y reutilización de UNDO.
+RETENTION GUARANTEE no es gratis porque impide reutilizar el UNDO no expirado antes de cumplir la retención. Si falta espacio, las transacciones escritoras pueden fallar con ORA-30036 por no poder extender el segmento de UNDO.
+Evidencia: docs/bitacora/lab8/evidencia/casos/20261215T181644Z_C05_entender.txt
 
 ## Parte C · C06 · ORA-30036
 1. Bloques y MB de undo que necesitaba la carga (USED_UBLK) y tamaño del undo cuando falló.
+Bloques y MB de undo necesarios
+- Undo consumido por la carga: 5.651 bloques, equivalentes a 44,1 MB (USED_UBLK).
+- Tamaño del tablespace cuando falló: UNDO_L8 tenía 10 MB, fijo y sin autoextensión.
+- El diagnóstico mostró 8,4 MB UNEXPIRED y solo 0,6 MB EXPIRED. Por eso no había espacio suficiente para ampliar el segmento de undo y se produjo ORA-30036.
+Tras ampliar el fichero a 200 MB y activar AUTOEXTEND, la carga de 200.000 filas se completó.
 2. ¿Qué pasaría con la atomicidad si partieras la carga en lotes con COMMIT? ¿Cuándo lo aceptarías?
+Si se divide la carga en lotes y se ejecuta COMMIT después de cada uno, cada lote confirmado se vuelve permanente. Si falla un lote posterior, ya no se puede hacer ROLLBACK de los anteriores: se pierde la atomicidad de la carga completa y solo se puede deshacer el lote que siga sin confirmar.
+Lo aceptaría cuando:
+- La carga sea muy grande y necesite limitar el consumo máximo de undo.
+- Se permita procesar parcialmente los datos.
+- Exista un mecanismo de recuperación, como registrar el último lote confirmado y poder reanudar sin duplicar operaciones.
+- La aplicación admita explícitamente resultados parciales.
 
 ## Parte C · C12 · Recuperación de la instancia
 1. ¿Qué valores tenían las cuentas 1 y 2 tras la caída y por qué una sobrevive y la otra no? Copia las líneas del alert log que lo prueban.
+- Cuenta 1: 1111. Sobrevivió porque el UPDATE se confirmó con COMMIT antes de la caída. Oracle garantizó su durabilidad mediante redo.
+- Cuenta 2: 1000. Volvió al valor original porque su actualización estaba pendiente, sin COMMIT. Durante la recuperación, Oracle deshizo ese cambio utilizando undo.
+Línea del alert log que lo prueban:
+Crash Recovery excluding pdb 2 which was cleanly closed.
+Started redo application at
+Completed redo application of 101.81MB
+Completed crash recovery at
 2. ¿Qué parte hace el roll forward (redo) y qué parte el rollback (undo)? ¿Por qué no hubo que restaurar nada?
+- Roll forward (redo): Oracle, mediante la recuperación de instancia coordinada por SMON, reaplica los cambios registrados en los redo logs en línea para reconstruir los bloques hasta el estado correspondiente al momento de la caída. Rehace tanto cambios confirmados como no confirmados.
+- Rollback (undo): después de aplicar redo y abrir la base, Oracle utiliza la información de undo para deshacer las transacciones que no llegaron a confirmarse. Así, la cuenta 2 vuelve a 1000.
+No hubo que restaurar copias de seguridad porque los ficheros de datos seguían disponibles y el problema fue una caída de instancia, no la pérdida o corrupción de archivos. Bastó con STARTUP: Oracle realizó automáticamente la recuperación de instancia usando redo en línea y undo, sin necesitar archivelogs.
 
 ## Parte C · C15 · Flashback, undo temporal y cambio de undo
 1. SCN anotado, filas de la cuenta 77 antes del borrado, después y recuperadas con AS OF SCN. ¿Hasta cuándo habrías podido recuperarlas?
+El SCN anotado fue 11476239: antes del DELETE había 20 movimientos, después quedaron 0 y se recuperaron los 20 mediante AS OF SCN. Se podían recuperar mientras el undo conservara las versiones antiguas; UNDO_RETENTION = 900 segundos (15 minutos) no lo garantizaba.
 2. Redo generado por la carga en la tabla temporal con TEMP_UNDO_ENABLED = FALSE y = TRUE. Al cambiar UNDO_TABLESPACE, ¿qué estado tenían los segmentos del undo antiguo y del nuevo?
+Con TEMP_UNDO_ENABLED = FALSE se generaron 124.708 bytes de redo y con TRUE, solo 280 bytes. Al cambiar el tablespace, los 10 segmentos antiguos de UNDOTBS1 quedaron OFFLINE y los 10 nuevos de UNDO_L8B, ONLINE.
 
 ## Parte D · Incidente 1 · INC-8NN
 - **Síntoma (con números):**
