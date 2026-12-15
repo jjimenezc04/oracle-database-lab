@@ -18,10 +18,40 @@ CÓMO SE RELLENA (léelo y borra este comentario si quieres; el script de evalua
   dices para qué lo usaste y adjuntas aquí el código y el prompt LITERAL.
 -->
 
-No he usado IA.
-
 ## Entrada 1
-- **Herramienta:** 
+- **Herramienta:** ChatGPT
+- **Prompt (literal, copiado tal cual):**
+```Estoy realizando el caso C14 de concurrencia en Oracle. Propón una solución para que dos consultas de auditoría vean la misma fotografía de los datos aunque otra sesión confirme cambios durante el informe. Explica qué instrucción SQL debo utilizar y por qué.
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```SET TRANSACTION READ ONLY;
+
+VARIABLE t1 NUMBER
+EXEC SELECT SUM(saldo) INTO :t1 FROM cuenta
+EXEC DBMS_SESSION.SLEEP(3)
+SELECT 'DIFERENCIA=' || (SUM(saldo) - :t1) AS cuadre FROM cuenta;
+
+COMMIT;
+```
+- **Dónde lo usé (parte, script o pregunta):** 
+Caso C14
+- **Propósito (para qué lo necesitaba):**
+Evitar que el informe de Auditoría obtuviera diferencias entre dos consultas cuando otra sesión realizaba y confirmaba un ingreso durante su ejecución. 
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** 
+- SET TRANSACTION READ ONLY; inicia una transacción de solo lectura y mantiene la misma fotografía de los datos durante toda ella.
+- VARIABLE t1 NUMBER declara una variable para guardar la primera suma.
+- EXEC SELECT SUM(saldo) INTO :t1 FROM cuenta calcula el total de saldos y lo guarda.
+- EXEC DBMS_SESSION.SLEEP(3) espera tres segundos para simular el tiempo que tarda el informe.
+- SELECT ... vuelve a sumar los saldos y calcula la diferencia respecto a la primera suma.
+- COMMIT; termina la transacción de solo lectura.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** 
+docs/bitacora/lab8/evidencia/casos/20261215T174915Z_C14_solucionar.txt
+docs/bitacora/lab8/evidencia/casos/20261215T174925Z_C14_validar.txt
+
+
+
+## Entrada 2
+- **Herramienta:** ChatGPT
 - **Prompt (literal, copiado tal cual):**
 ```text
 
