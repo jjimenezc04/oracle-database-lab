@@ -1,0 +1,6 @@
+== EVIDENCIA alumno=E037 hora=2026-12-15T19:02:06Z origen=t8/INC-806_verificar
+== EVIDENCIA contenedor=d3b4b13ed08d dbid=1509902213 arranque=2026-12-15T18:40:06 scn=11479528
+== INC-806 · verificar · alumno E037 · semilla 37
+OK    Incidente INC-806 roto para E037 (semilla 37) el 2026-12-15 18:55 · cuenta 437
+   Tres ingresos de 100 sobre 1000 en la cuenta 437: saldo 1200 (debe ser 1300)
+FALLO saldo de la cuenta 437 tras tres ingresos simultáneos de 100: hay '1200', se esperaba '1300'
