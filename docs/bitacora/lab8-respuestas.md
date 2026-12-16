@@ -135,21 +135,33 @@ El SCN anotado fue 11476239: antes del DELETE había 20 movimientos, después qu
 2. Redo generado por la carga en la tabla temporal con TEMP_UNDO_ENABLED = FALSE y = TRUE. Al cambiar UNDO_TABLESPACE, ¿qué estado tenían los segmentos del undo antiguo y del nuevo?
 Con TEMP_UNDO_ENABLED = FALSE se generaron 124.708 bytes de redo y con TRUE, solo 280 bytes. Al cambiar el tablespace, los 10 segmentos antiguos de UNDOTBS1 quedaron OFFLINE y los 10 nuevos de UNDO_L8B, ONLINE.
 
-## Parte D · Incidente 1 · INC-8NN
+## Parte D · Incidente 1 · INC-806
 - **Síntoma (con números):**
+Tres ingresos simultáneos de 100 € sobre un saldo inicial de 1000 € dejaban 1200 € en vez de los 1300 € esperados.
 - **Pasos del PB-8 seguidos (herramientas y vistas):**
+Romper, pistas y verificar; consulta del procedimiento mediante DBA_SOURCE para localizar el error.
 - **Causa raíz:**
+Actualización perdida (lost update). El procedimiento leía el saldo, esperaba un segundo y después escribía el resultado calculado con un valor posiblemente obsoleto.
 - **Arreglo aplicado (órdenes exactas) y por qué ese:**
+CREATE OR REPLACE PROCEDURE U8.INGRESAR (p_cuenta NUMBER, p_importe NUMBER) AS BEGIN UPDATE U8.CUENTA SET saldo = saldo + p_importe WHERE id_cuenta = p_cuenta; COMMIT; END; Elegí la actualización atómica porque suma directamente sobre el saldo actual y evita sobrescribir cambios concurrentes.
 - **Verificación (archivo de evidencia con todo OK):**
+evidencia: docs/bitacora/lab8/evidencia/incidentes/20261215T190529Z_INC-806_verificar.txt
 - **Prevención (qué evitaría que se repita) y qué precio aceptas:**
+Mantener actualizaciones atómicas o bloquear la fila con SELECT FOR UPDATE. Acepto posibles esperas por bloqueo de fila para garantizar la consistencia.
 
-## Parte D · Incidente 2 · INC-8NN
+## Parte D · Incidente 2 · INC-808
 - **Síntoma (con números):**
+La vista U8.V_CAMPANA devolvía 0 clientes en lugar de los 600 esperados.
 - **Pasos del PB-8 seguidos (herramientas y vistas):**
+Romper, pistas y verificar; consultas a U8.SEGMENTO_VETADO y DBA_VIEWS para inspeccionar los datos y la definición de la vista.
 - **Causa raíz:**
+Uso de NOT IN en una subconsulta que contenía un NULL. Por la lógica de tres valores de SQL, la condición no seleccionaba ninguna fila.
 - **Arreglo aplicado (órdenes exactas) y por qué ese:**
+CREATE OR REPLACE VIEW U8.V_CAMPANA AS SELECT c.id_cliente, c.nombre FROM U8.CLIENTE c WHERE c.segmento IS NOT NULL AND NOT EXISTS (SELECT 1 FROM U8.SEGMENTO_VETADO v WHERE v.segmento = c.segmento); Se sustituyó NOT IN por NOT EXISTS y se excluyeron expresamente los clientes sin segmento. Así se conserva el NULL de la tabla de vetados.
 - **Verificación (archivo de evidencia con todo OK):**
+docs/bitacora/lab8/evidencia/incidentes/20261215T191630Z_INC-808_verificar.txt
 - **Prevención (qué evitaría que se repita) y qué precio aceptas:**
+Preferir NOT EXISTS para subconsultas de exclusión y controlar explícitamente los valores NULL. Acepto una condición adicional (IS NOT NULL) para respetar la regla de negocio de Marketing.
 
 ## Parte E · Reflexión
 1. De los once casos ★, ¿cuál se parece más a algo que hayas visto en una aplicación real o en tus prácticas? ¿Qué harías distinto ahora?

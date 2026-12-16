@@ -85,18 +85,3 @@ docs/bitacora/lab8/evidencia/casos/20261215T182206Z_C06_diagnosticar.txt
 
 
 
-
-## Entrada 2
-- **Herramienta:** ChatGPT
-- **Prompt (literal, copiado tal cual):**
-```text
-
-```
-- **Código recibido (el fragmento, o la ruta del archivo donde está):**
-```sql
-
-```
-- **Dónde lo usé (parte, script o pregunta):** 
-- **Propósito (para qué lo necesitaba):** 
-- **Qué hace (con mis palabras; línea a línea si es SQL corto):** 
-- **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** 
