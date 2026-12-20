@@ -1,0 +1,5 @@
+== EVIDENCIA alumno=E037 hora=2026-12-15T18:55:13Z origen=t8/INC-806_romper
+== EVIDENCIA contenedor=d3b4b13ed08d dbid=1509902213 arranque=2026-12-15T18:40:06 scn=11478323
+== INC-806 · romper · alumno E037 · semilla 37
+Tres ingresos de 100 sobre 1000 en la cuenta 437: saldo 1200 (debe ser 1300)
+Roto: el procedimiento U8.INGRESAR está en producción y la cuenta 437 no cuadra.
